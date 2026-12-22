@@ -299,8 +299,10 @@ class Traveler(Agent):
 
             # Case where density is smaller than 1
             if av_d < 1.0:
-                # Chance that no trip gets scheduled
+                # Chance that the trip takes no road space: no vehicle is added, but the agent still arrives
                 if self.random.random() > av_d:
+                    journey.act_travel_time = journey.travel_time
+                    self.model.simulator.schedule_event_relative(self.finish_journey, journey.travel_time / 3600, function_kwargs={"journey": journey})
                     return
 
             # Case where density is larger than 1
